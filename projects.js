@@ -39,11 +39,7 @@ const PROJECTS = [
 // icon: nome do ícone em https://skillicons.dev (o mesmo usado no README do GitHub)
 const TECHNOLOGIES = [
   { name: "Python", icon: "python" },
-  { name: "JavaScript", icon: "js" },
-  { name: "HTML", icon: "html" },
-  { name: "CSS", icon: "css" },
   { name: "Selenium", icon: "selenium" },
-  { name: "Git", icon: "git" },
   { name: "GitHub", icon: "github" },
   { name: "VS Code", icon: "vscode" },
   { name: "Linux", icon: "linux" }
