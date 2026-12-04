@@ -15,33 +15,6 @@ function createLink(label, url) {
   return a;
 }
 
-const TECH_ICON_BY_NAME = {
-  Python: "python",
-  Selenium: "selenium"
-};
-
-function createTechTag(name) {
-  const tag = createEl("li", "project__tech");
-  const icon = TECH_ICON_BY_NAME[name];
-  if (!icon) {
-    tag.textContent = name;
-    return tag;
-  }
-
-  const img = document.createElement("img");
-  img.src = "https://skillicons.dev/icons?i=" + icon + "&theme=dark";
-  img.alt = "";
-  img.width = 20;
-  img.height = 20;
-  img.loading = "lazy";
-  img.addEventListener("error", () => {
-    img.remove();
-    tag.classList.add("project__tech--fallback");
-  });
-  tag.append(img, document.createTextNode(name));
-  return tag;
-}
-
 function renderTechnologies() {
   const list = document.getElementById("tech-list");
   if (typeof TECHNOLOGIES === "undefined") {
@@ -105,7 +78,7 @@ function renderProjects() {
 
     if (p.tags && p.tags.length) {
       const tags = createEl("ul", "project__tags");
-      p.tags.forEach((t) => tags.appendChild(createTechTag(t)));
+      p.tags.forEach((t) => tags.appendChild(createEl("li", "", t)));
       body.appendChild(tags);
     }
 
@@ -117,6 +90,37 @@ function renderProjects() {
     card.appendChild(body);
     container.appendChild(card);
   });
+}
+
+// Texto que se escreve sozinho no início da página
+function startTyping() {
+  const el = document.getElementById("typed");
+  if (!el || reducedMotion) return;
+
+  const phrases = ["Estudante de Engenharia de Software"];
+  let phrase = 0;
+  let count = 0;
+  let deleting = false;
+
+  function tick() {
+    const text = phrases[phrase];
+    count += deleting ? -1 : 1;
+    el.textContent = text.slice(0, count);
+
+    let delay = deleting ? 28 : 60;
+    if (!deleting && count === text.length) {
+      deleting = true;
+      delay = 1800;
+    } else if (deleting && count === 0) {
+      deleting = false;
+      phrase = (phrase + 1) % phrases.length;
+      delay = 350;
+    }
+    setTimeout(tick, delay);
+  }
+
+  el.textContent = "";
+  setTimeout(tick, 900);
 }
 
 // Elementos que aparecem ao rolar a página
@@ -162,7 +166,7 @@ function setupCopyButtons() {
 }
 
 // Cada parte roda separada: se uma falhar, as outras continuam funcionando
-[renderTechnologies, renderProjects, setupReveal, setupCopyButtons].forEach((fn) => {
+[renderTechnologies, renderProjects, startTyping, setupReveal, setupCopyButtons].forEach((fn) => {
   try {
     fn();
   } catch (error) {
