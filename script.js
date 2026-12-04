@@ -15,6 +15,33 @@ function createLink(label, url) {
   return a;
 }
 
+const TECH_ICON_BY_NAME = {
+  Python: "python",
+  Selenium: "selenium"
+};
+
+function createTechTag(name) {
+  const tag = createEl("li", "project__tech");
+  const icon = TECH_ICON_BY_NAME[name];
+  if (!icon) {
+    tag.textContent = name;
+    return tag;
+  }
+
+  const img = document.createElement("img");
+  img.src = "https://skillicons.dev/icons?i=" + icon + "&theme=dark";
+  img.alt = "";
+  img.width = 20;
+  img.height = 20;
+  img.loading = "lazy";
+  img.addEventListener("error", () => {
+    img.remove();
+    tag.classList.add("project__tech--fallback");
+  });
+  tag.append(img, document.createTextNode(name));
+  return tag;
+}
+
 function renderTechnologies() {
   const list = document.getElementById("tech-list");
   if (typeof TECHNOLOGIES === "undefined") {
@@ -78,7 +105,7 @@ function renderProjects() {
 
     if (p.tags && p.tags.length) {
       const tags = createEl("ul", "project__tags");
-      p.tags.forEach((t) => tags.appendChild(createEl("li", "", t)));
+      p.tags.forEach((t) => tags.appendChild(createTechTag(t)));
       body.appendChild(tags);
     }
 
@@ -97,7 +124,7 @@ function startTyping() {
   const el = document.getElementById("typed");
   if (!el || reducedMotion) return;
 
-  const phrases = ["Estudante de Engenharia de Software"];
+  const phrases = ["Estudante de Engenharia de Software", "Dev Python em formação", "Automação de processos"];
   let phrase = 0;
   let count = 0;
   let deleting = false;
