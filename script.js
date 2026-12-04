@@ -124,7 +124,7 @@ function startTyping() {
   const el = document.getElementById("typed");
   if (!el || reducedMotion) return;
 
-  const phrases = ["Estudante de Engenharia de Software", "Dev Python em formação", "Automação de processos"];
+  const phrases = ["Estudante de Engenharia de Software"];
   let phrase = 0;
   let count = 0;
   let deleting = false;
