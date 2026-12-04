@@ -15,10 +15,7 @@ function createLink(label, url) {
   return a;
 }
 
-const TECH_ICON_BY_NAME = {
-  Python: "python",
-  Selenium: "selenium"
-};
+const TECH_ICON_BY_NAME = {};
 
 function createTechTag(name) {
   const tag = createEl("li", "project__tech");
